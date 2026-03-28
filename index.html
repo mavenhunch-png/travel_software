@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>TravelStream Pro | Ops & TCS Suite</title>
+<title>TravelStream Pro | CRM & Operations Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -39,11 +39,8 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); colo
     box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); text-align: center;
 }
 .login-box h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 10px; color: var(--dark); }
-.login-box p { font-size: 0.8rem; color: var(--text-light); margin-bottom: 25px; }
 .login-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid var(--border); border-radius: 8px; outline: none; }
-.login-input:focus { border-color: var(--primary); }
 .login-btn { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
-.login-err { color: var(--no); font-size: 0.75rem; margin-top: 10px; min-height: 1.2em; }
 
 /* SIDEBAR */
 .sb {
@@ -59,20 +56,24 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); colo
 .sb-cat { padding: 15px 15px 8px; color: #475569; font-size: 0.65rem; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; }
 .sb-n {
     display: flex; align-items: center; gap: 12px; padding: 12px 15px; 
-    cursor: pointer; border-radius: 8px; color: #94a3b8; font-size: 0.9rem;
+    cursor: pointer; border-radius: 8px; color: #94a3b8; font-size: 0.85rem;
     transition: all 0.2s; margin-bottom: 2px;
 }
 .sb-n:hover { background: rgba(255,255,255,0.05); color: #fff; }
 .sb-n.on { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3); }
 
-.sb-ft { padding: 20px; background: rgba(0,0,0,0.2); border-top: 1px solid rgba(255,255,255,0.05); }
-.branding { color: #fff; font-size: 0.75rem; font-weight: 600; }
-.branding b { color: var(--primary-light); display: block; font-size: 0.6rem; text-transform: uppercase; margin-bottom: 2px; }
+/* DASHBOARD CARDS */
+.db-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+.db-card { background: #fff; padding: 20px; border-radius: var(--rad); border: 1px solid var(--border); box-shadow: var(--sh); }
+.db-card h4 { font-size: 0.7rem; color: var(--text-light); text-transform: uppercase; margin-bottom: 8px; }
+.db-card p { font-size: 1.8rem; font-weight: 800; color: var(--dark); }
+.db-card .trend { font-size: 0.75rem; font-weight: 600; margin-top: 5px; display: block; }
+.trend.up { color: var(--ok); }
 
 /* MAIN CONTENT */
 .mn { margin-left: 280px; min-height: 100vh; display: none; }
-.phdr { background: #fff; padding: 20px 40px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 900; }
-.phdr h1 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--dark); }
+.phdr { background: #fff; padding: 15px 40px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 900; }
+.phdr h1 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--dark); }
 
 .cbody { padding: 30px 40px; max-width: 1200px; margin: 0 auto; }
 .sec { display: none; }
@@ -82,65 +83,40 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); colo
 
 /* CARDS & FORMS */
 .cd { background: #fff; border-radius: var(--rad); border: 1px solid var(--border); box-shadow: var(--sh); margin-bottom: 25px; overflow: hidden; }
-.cd-h { padding: 15px 25px; background: #fafafa; border-bottom: 1px solid var(--border); font-weight: 700; color: var(--dark); font-size: 0.85rem; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+.cd-h { padding: 15px 25px; background: #fafafa; border-bottom: 1px solid var(--border); font-weight: 700; color: var(--dark); font-size: 0.8rem; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
 .cd-b { padding: 25px; }
 
 .fg { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-.fi label { display: block; font-size: 0.7rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; margin-bottom: 6px; }
-.fi input, .fi select, .fi textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.9rem; transition: 0.2s; color: var(--dark); }
-.fi input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+.fi label { display: block; font-size: 0.65rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; margin-bottom: 6px; }
+.fi input, .fi select, .fi textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.85rem; transition: 0.2s; color: var(--dark); }
 
-/* LIST VIEW */
-.trip-item { 
-    display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; 
-    border-bottom: 1px solid var(--border); cursor: pointer; transition: 0.2s;
-}
-.trip-item:hover { background: #f8fafc; }
-.trip-item:last-child { border-bottom: none; }
-.trip-info b { display: block; font-size: 1rem; color: var(--dark); }
-.trip-info span { font-size: 0.75rem; color: var(--text-light); }
-.trip-actions { display: flex; gap: 10px; }
+/* TABLE REFINEMENT */
+.tbl-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th { background: var(--dark-light); color: #fff; padding: 10px 15px; text-align: left; font-size: 0.65rem; text-transform: uppercase; }
+td { padding: 12px 15px; border-bottom: 1px solid var(--border); font-size: 0.8rem; }
+.st-badge { padding: 3px 10px; border-radius: 50px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; }
+.st-pending { background: #fffbeb; color: #92400e; }
+.st-confirmed { background: #f0fdf4; color: #166534; }
+.st-lost { background: #fef2f2; color: #991b1b; }
 
-/* TABLES */
-.tbl-wrap { overflow-x: auto; margin-bottom: 15px; border-radius: 8px; border: 1px solid var(--border); }
-table { width: 100%; border-collapse: collapse; }
-th { background: var(--dark-light); color: #fff; padding: 12px; text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; }
-td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
-.row-del { color: var(--no); cursor: pointer; font-weight: bold; text-align: center; }
+/* A4 DOCS */
+.doc { background: #fff; padding: 50px 60px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); margin: 20px auto; max-width: 850px; border: 1px solid #eee; color: #111; }
+.doc-header { border-bottom: 2px solid var(--primary); padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+.doc-header .agency { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--primary); }
 
-/* DOCUMENTS - A4 STYLE */
-.doc { 
-    background: #fff; padding: 60px 70px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); margin: 20px auto; max-width: 850px;
-    font-family: 'Plus Jakarta Sans', sans-serif; min-height: 1000px; position: relative; border: 1px solid #eee; color: #111;
-}
-.doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 15px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: flex-end; }
-.doc-header .agency { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--primary); line-height: 1; }
-.doc-header .details { text-align: right; font-size: 0.75rem; color: var(--text-light); line-height: 1.4; }
-
-.doc h2 { text-align: center; text-transform: uppercase; letter-spacing: 2px; font-size: 1.4rem; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-.doc h3 { color: var(--primary); border-left: 5px solid var(--primary); padding-left: 15px; margin: 25px 0 15px; text-transform: uppercase; font-size: 1rem; font-weight: 800; }
-
-.day-block { margin-bottom: 15px; padding: 15px; background: #f8fafc; border-radius: 8px; border-left: 3px solid var(--secondary); }
-.day-title { font-weight: 800; color: var(--dark); font-size: 0.95rem; margin-bottom: 5px; display: flex; justify-content: space-between; }
-.day-desc { font-size: 0.9rem; color: #444; }
-
-/* UTILS */
-.btn { padding: 10px 20px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; font-family: inherit; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.btn { padding: 10px 20px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; font-family: inherit; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; }
 .btn-p { background: var(--primary); color: #fff; }
-.btn-p:hover { background: var(--dark); transform: translateY(-1px); }
 .btn-o { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
 .btn-g { background: var(--ok); color: #fff; }
-.btn-no { background: var(--no); color: #fff; }
-.btn-sm { padding: 6px 14px; font-size: 0.75rem; }
+.btn-sm { padding: 6px 12px; font-size: 0.7rem; }
 
-.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 12px 25px; border-radius: 50px; font-size: 0.85rem; z-index: 3000; display: none; }
+.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 10px 20px; border-radius: 50px; font-size: 0.8rem; z-index: 3000; display: none; }
 
 @media print {
-    .sb, .btns, .phdr, .cd-h, .cd-b:not(.print-me), .fi:not(.print-me), .row-del, .row-add { display: none !important; }
+    .sb, .btns, .phdr, .cd-h, .cd-b:not(.print-me), .fi, .row-del, .row-add { display: none !important; }
     .mn { margin-left: 0 !important; }
-    .cbody { padding: 0; max-width: 100%; }
-    .cd { border: none; box-shadow: none; margin: 0; }
-    .doc { box-shadow: none; border: none; padding: 0; width: 100%; max-width: 100%; margin: 0; page-break-after: always; }
+    .doc { box-shadow: none; border: none; padding: 0; width: 100%; max-width: 100%; margin: 0; }
 }
 </style>
 </head>
@@ -149,81 +125,121 @@ td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 0.85r
 <div id="loginScreen">
     <div class="login-box">
         <h2>TravelStream</h2>
-        <p>Operations & Compliance Suite Login</p>
+        <p>CRM & Operations Suite</p>
         <input type="text" id="loginUser" class="login-input" placeholder="Username">
         <input type="password" id="loginPass" class="login-input" placeholder="Password">
         <button class="login-btn" onclick="doLogin()">Authenticate →</button>
-        <div id="loginErr" class="login-err"></div>
-        <div style="font-size: 0.65rem; color: #aaa; margin-top: 15px;">Default: admin / travel123</div>
+        <div style="font-size: 0.6rem; color: #aaa; margin-top: 15px;">admin / travel123</div>
     </div>
 </div>
 
-<div id="appShell">
+<div id="appShell" style="display:none">
     <nav class="sb">
         <div class="sb-logo">
             <h2>TravelStream</h2>
-            <span>Ops & Compliance Suite</span>
+            <span>CRM & Ops Hub</span>
         </div>
         <div class="sb-nav">
-            <div class="sb-cat">Administration</div>
-            <div class="sb-n on" onclick="go('setup')" id="nav-setup">⚙️<span>Setup & Bookings</span></div>
+            <div class="sb-cat">Performance</div>
+            <div class="sb-n on" onclick="go('crm')" id="nav-crm">📊<span>CRM Dashboard</span></div>
+
+            <div class="sb-cat">Bookings</div>
+            <div class="sb-n" onclick="go('setup')" id="nav-setup">⚙️<span>Leads & Setup</span></div>
             
             <div class="sb-cat">Inquiry Stage</div>
             <div class="sb-n" onclick="go('proposal')" id="nav-proposal">💎<span>Proposal Builder</span></div>
 
-            <div class="sb-cat">Daily Operations</div>
+            <div class="sb-cat">Operations</div>
             <div class="sb-n" onclick="go('welcome')" id="nav-welcome">✉️<span>Welcome Letter</span></div>
-            <div class="sb-n" onclick="go('itinerary')" id="nav-itinerary">🗓️<span>Itinerary Builder</span></div>
-            <div class="sb-n" onclick="go('vouchers')" id="nav-vouchers">🎟️<span>Service Vouchers</span></div>
+            <div class="sb-n" onclick="go('itinerary')" id="nav-itinerary">🗓️<span>Itinerary</span></div>
+            <div class="sb-n" onclick="go('vouchers')" id="nav-vouchers">🎟️<span>Vouchers</span></div>
             
-            <div class="sb-cat">Finance & Tax</div>
-            <div class="sb-n" onclick="go('billing')" id="nav-billing">💰<span>Tax Invoice (TCS)</span></div>
-            
-            <div class="sb-cat">Management</div>
-            <div class="sb-n" onclick="go('impexp')" id="nav-impexp">📊<span>Data Hub</span></div>
+            <div class="sb-cat">Finance</div>
+            <div class="sb-n" onclick="go('billing')" id="nav-billing">💰<span>Tax Invoice</span></div>
+            <div class="sb-n" onclick="go('impexp')" id="nav-impexp">📁<span>Data Hub</span></div>
         </div>
         <div class="sb-ft">
             <button class="btn btn-o btn-sm" onclick="doLogout()" style="width: 100%; color: #fff; border-color: rgba(255,255,255,0.2)">Logout</button>
         </div>
     </nav>
 
-    <div class="mn" id="mainApp">
+    <div class="mn" id="mainApp" style="display:block">
         <div class="phdr">
-            <h1 id="page-title">Agency & Bookings</h1>
+            <h1 id="page-title">CRM Dashboard</h1>
             <div class="btns">
-                <button class="btn btn-g" onclick="saveTrip()">💾 Save Trip</button>
-                <button class="btn btn-p" onclick="window.print()">🖨️ Print PDF</button>
+                <button class="btn btn-g" onclick="saveTrip()">💾 Save Trip/Lead</button>
+                <button class="btn btn-p" onclick="window.print()">🖨️ PDF Export</button>
             </div>
         </div>
 
         <div class="cbody">
             
-            <!-- SECTION: SETUP -->
-            <div id="sec-setup" class="sec on">
-                <div class="cd">
-                    <div class="cd-h">Saved Trips & Active Database</div>
-                    <div class="cd-b" id="savedTripsList" style="padding:0"></div>
-                    <div class="cd-h" style="background:#fff"><button class="btn btn-o btn-sm" onclick="resetForm()">+ Start New Booking</button></div>
+            <!-- CRM DASHBOARD -->
+            <div id="sec-crm" class="sec on">
+                <div class="db-grid">
+                    <div class="db-card"><h4>Pending Proposals</h4><p id="stat-pending">0</p><span class="trend">Needs Follow-up</span></div>
+                    <div class="db-card"><h4>Pipeline Revenue</h4><p id="stat-revenue">₹ 0</p><span class="trend up">Estimated Total</span></div>
+                    <div class="db-card"><h4>Total Leads</h4><p id="stat-leads">0</p><span class="trend">Database Size</span></div>
+                    <div class="db-card"><h4>Conversions</h4><p id="stat-confirmed">0</p><span class="trend up">Won Bookings</span></div>
                 </div>
 
                 <div class="cd">
-                    <div class="cd-h">Lead Passenger & Trip Info</div>
+                    <div class="cd-h">Active Lead Pipeline</div>
+                    <div class="cd-b" style="padding:0">
+                        <div class="tbl-wrap">
+                            <table id="crm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Passenger</th>
+                                        <th>Destination</th>
+                                        <th>Expected Revenue</th>
+                                        <th>Assigned To</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="crm-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: SETUP -->
+            <div id="sec-setup" class="sec">
+                <div class="cd">
+                    <div class="cd-h">Lead & Lead Management</div>
                     <div class="cd-b"><div class="fg">
-                        <div class="fi"><label>Guest Full Name</label><input type="text" id="clName" placeholder="Mr./Ms. Name" oninput="updateDocs()"></div>
-                        <div class="fi"><label>PAN No. (Required for TCS)</label><input type="text" id="clPAN" maxlength="10" style="text-transform:uppercase" oninput="updateDocs()"></div>
-                        <div class="fi"><label>Passport Number</label><input type="text" id="clPass" placeholder="Z0000000" oninput="updateDocs()"></div>
-                        <div class="fi"><label>Main Destination</label><input type="text" id="clDest" placeholder="e.g. Paris & Swiss" oninput="updateDocs()"></div>
-                        <div class="fi"><label>Travel Window</label><input type="text" id="clDates" placeholder="e.g. 20 May - 30 May 2026" oninput="updateDocs()"></div>
+                        <div class="fi"><label>Guest Name *</label><input type="text" id="clName" placeholder="Full Name" oninput="updateDocs()"></div>
+                        <div class="fi"><label>Mobile Number</label><input type="text" id="clMobile" placeholder="+91 00000 00000" oninput="updateDocs()"></div>
+                        <div class="fi"><label>Email Address</label><input type="text" id="clEmail" placeholder="customer@email.com" oninput="updateDocs()"></div>
+                        <div class="fi"><label>Employee Handling *</label><input type="text" id="assignedEmp" placeholder="Employee Name" oninput="updateDocs()"></div>
+                        <div class="fi"><label>Lead Status</label>
+                            <select id="clStatus" onchange="updateDocs()">
+                                <option value="Pending">Proposal Pending</option>
+                                <option value="Follow-up">Active Follow-up</option>
+                                <option value="Confirmed">Booking Confirmed</option>
+                                <option value="Lost">Lead Lost</option>
+                            </select>
+                        </div>
                         <div class="fi"><label>Booking Reference</label><input type="text" id="clRef" oninput="updateDocs()"></div>
                     </div></div>
                 </div>
-
                 <div class="cd">
-                    <div class="cd-h">Agency & Brand Profile</div>
+                    <div class="cd-h">Trip Details</div>
                     <div class="cd-b"><div class="fg">
-                        <div class="fi"><label>Agency Name</label><input type="text" id="agName" value="Elite Journeys Private Ltd" oninput="updateDocs()"></div>
-                        <div class="fi"><label>GSTIN</label><input type="text" id="agGST" value="09AAAAA0000A1Z5" oninput="updateDocs()"></div>
-                        <div class="fi"><label>Contact Detail</label><input type="text" id="agContact" value="reservations@elitejourneys.com" oninput="updateDocs()"></div>
+                        <div class="fi"><label>Main Destination</label><input type="text" id="clDest" placeholder="e.g. Switzerland" oninput="updateDocs()"></div>
+                        <div class="fi"><label>Travel Window</label><input type="text" id="clDates" placeholder="e.g. June 2026" oninput="updateDocs()"></div>
+                        <div class="fi"><label>PAN Number</label><input type="text" id="clPAN" style="text-transform:uppercase" oninput="updateDocs()"></div>
+                        <div class="fi"><label>Passport No.</label><input type="text" id="clPass" oninput="updateDocs()"></div>
+                    </div></div>
+                </div>
+                <div class="cd">
+                    <div class="cd-h">Agency Profile</div>
+                    <div class="cd-b"><div class="fg">
+                        <div class="fi"><label>Agency Name</label><input type="text" id="agName" value="Elite Journeys Ltd" oninput="updateDocs()"></div>
+                        <div class="fi"><label>Agency Contact</label><input type="text" id="agContact" value="info@elitejourneys.com" oninput="updateDocs()"></div>
+                        <div class="fi"><label>Agency GSTIN</label><input type="text" id="agGST" value="GST-PENDING" oninput="updateDocs()"></div>
                     </div></div>
                 </div>
             </div>
@@ -231,25 +247,13 @@ td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 0.85r
             <!-- PROPOSAL BUILDER -->
             <div id="sec-proposal" class="sec">
                 <div class="cd">
-                    <div class="cd-h">Proposal Parameters & Costing</div>
+                    <div class="cd-h">Proposal Estimation</div>
                     <div class="cd-b">
                         <div class="fg">
-                            <div class="fi full" style="grid-column: 1/-1">
-                                <label>Proposal Summary / Highlights</label>
-                                <textarea id="propSummary" style="height: 100px" placeholder="Describe the trip highlights and inclusions..." oninput="updateDocs()"></textarea>
-                            </div>
-                            <div class="fi">
-                                <label>Estimated Package Cost (Base)</label>
-                                <input type="number" id="propBaseCost" placeholder="0.00" oninput="updateDocs()">
-                            </div>
-                            <div class="fi">
-                                <label>Estimated Tax Rate (%)</label>
-                                <input type="number" id="propTaxRate" value="5" oninput="updateDocs()">
-                            </div>
-                            <div class="fi">
-                                <label>Approx. Total Estimate</label>
-                                <input type="text" id="propTotal" readonly style="background: #fffbeb; font-weight: 700;">
-                            </div>
+                            <div class="fi full" style="grid-column: 1/-1"><label>Trip Highlights</label><textarea id="propSummary" style="height: 100px" oninput="updateDocs()"></textarea></div>
+                            <div class="fi"><label>Base Proposal Cost (INR)</label><input type="number" id="propBaseCost" oninput="updateDocs()"></div>
+                            <div class="fi"><label>Estimated Tax %</label><input type="number" id="propTaxRate" value="5" oninput="updateDocs()"></div>
+                            <div class="fi"><label>Total Proposal Estimate</label><input type="text" id="propTotal" readonly style="background:#fffbeb"></div>
                         </div>
                     </div>
                 </div>
@@ -261,9 +265,9 @@ td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 0.85r
 
             <!-- ITINERARY -->
             <div id="sec-itinerary" class="sec">
-                <div class="cd"><div class="cd-h">Master Schedule</div><div class="cd-b">
+                <div class="cd"><div class="cd-h">Detailed Schedule</div><div class="cd-b">
                     <div class="tbl-wrap"><table><thead><tr><th>Day</th><th>City</th><th>Plan</th><th>Stay</th><th class="row-del">✕</th></tr></thead><tbody id="body-iti"></tbody></table></div>
-                    <button class="btn btn-o btn-sm" onclick="addItiRow()">+ Append Day</button>
+                    <button class="btn btn-o btn-sm" onclick="addItiRow()">+ Add Day</button>
                 </div></div>
                 <div class="doc" id="doc-itinerary"></div>
             </div>
@@ -271,9 +275,9 @@ td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 0.85r
             <!-- VOUCHERS -->
             <div id="sec-vouchers" class="sec">
                 <div class="cd"><div class="cd-h">Service Confirmation</div><div class="cd-b"><div class="fg">
-                    <div class="fi"><label>Document Type</label><select id="vType" onchange="updateDocs()"><option>Accommodation Voucher</option><option>Sightseeing Pass</option><option>Transfer Voucher</option></select></div>
-                    <div class="fi"><label>Provider / Hotel</label><input type="text" id="vProvider" oninput="updateDocs()"></div>
-                    <div class="fi"><label>Ref ID</label><input type="text" id="vConf" oninput="updateDocs()"></div>
+                    <div class="fi"><label>Voucher Type</label><select id="vType" onchange="updateDocs()"><option>Accommodation</option><option>Sightseeing</option><option>Transport</option></select></div>
+                    <div class="fi"><label>Service Provider</label><input type="text" id="vProvider" oninput="updateDocs()"></div>
+                    <div class="fi"><label>Reference No.</label><input type="text" id="vConf" oninput="updateDocs()"></div>
                     <div class="fi"><label>Check-in/Time</label><input type="text" id="vTime" oninput="updateDocs()"></div>
                 </div></div></div>
                 <div class="doc" id="doc-voucher"></div>
@@ -281,24 +285,28 @@ td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 0.85r
 
             <!-- BILLING -->
             <div id="sec-billing" class="sec">
-                <div class="cd"><div class="cd-h">Revenue & Tax Parameters</div><div class="cd-b"><div class="fg">
-                    <div class="fi"><label>Gross Cost</label><input type="number" id="pCost" oninput="updateDocs()"></div>
-                    <div class="fi"><label>GST Rate %</label><input type="number" id="pGST" value="5" oninput="updateDocs()"></div>
+                <div class="cd"><div class="cd-h">Final Billing (TCS Inclusive)</div><div class="cd-b"><div class="fg">
+                    <div class="fi"><label>Gross Amount</label><input type="number" id="pCost" oninput="updateDocs()"></div>
+                    <div class="fi"><label>GST %</label><input type="number" id="pGST" value="5" oninput="updateDocs()"></div>
                     <div class="fi"><label>TCS Logic %</label><select id="pTCS" onchange="updateDocs()"><option value="5">5% Standard</option><option value="20">20% Breach</option></select></div>
-                    <div class="fi"><label>Invoice Total</label><input type="text" id="pTotal" readonly style="background:#f0fdf4"></div>
+                    <div class="fi"><label>Grand Total</label><input type="text" id="pTotal" readonly style="background:#f0fdf4"></div>
                 </div></div></div>
                 <div class="doc" id="doc-invoice"></div>
             </div>
 
             <!-- DATA HUB -->
             <div id="sec-impexp" class="sec">
-                <div class="cd"><div class="cd-h">Excel Exchange</div><div class="cd-b">
-                    <div class="btns">
-                        <button class="btn btn-g" onclick="exportExcel()">📤 Export Active Trip</button>
-                        <button class="btn btn-p" onclick="document.getElementById('xlFile').click()">📥 Import Excel Trip</button>
-                        <input type="file" id="xlFile" style="display:none" onchange="importExcel(this)">
+                <div class="cd">
+                    <div class="cd-h">CRM & Master Data Hub</div>
+                    <div class="cd-b">
+                        <p style="margin-bottom:20px; font-size: 0.85rem; color: var(--text-light)">Export your entire lead database to Excel for deep analysis and offline reporting.</p>
+                        <div class="btns">
+                            <button class="btn btn-g" onclick="exportMasterExcel()">📥 Export Master Lead Sheet (Excel)</button>
+                            <button class="btn btn-o" onclick="document.getElementById('xlFile').click()">📤 Import Trip Data</button>
+                            <input type="file" id="xlFile" style="display:none" onchange="importExcel(this)">
+                        </div>
                     </div>
-                </div></div>
+                </div>
             </div>
 
         </div>
@@ -308,30 +316,27 @@ td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 0.85r
 <div id="toast" class="toast"></div>
 
 <script>
-/** * DATA & AUTH STATE 
+/** * GLOBAL STATE & AUTH 
  */
-let trips = JSON.parse(localStorage.getItem('ts_trips') || '[]');
+let trips = JSON.parse(localStorage.getItem('ts_pro_data') || '[]');
 let currentTripId = null;
-const CREDENTIALS = { user: 'admin', pass: 'travel123' };
+const AUTH = { user: 'admin', pass: 'travel123' };
 
 function doLogin() {
     const u = document.getElementById('loginUser').value;
     const p = document.getElementById('loginPass').value;
-    if(u === CREDENTIALS.user && p === CREDENTIALS.pass) {
+    if(u === AUTH.user && p === AUTH.pass) {
         document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('mainApp').style.display = 'block';
-        showToast("Access Granted");
-        renderTripList();
+        document.getElementById('appShell').style.display = 'block';
+        showToast("Connected to Dashboard");
+        refreshCRM();
     } else {
-        document.getElementById('loginErr').innerText = "Invalid credentials";
+        alert("Invalid credentials. Try admin / travel123");
     }
 }
 
 function doLogout() {
-    document.getElementById('loginScreen').style.display = 'flex';
-    document.getElementById('mainApp').style.display = 'none';
-    document.getElementById('loginUser').value = '';
-    document.getElementById('loginPass').value = '';
+    location.reload();
 }
 
 function go(id){
@@ -339,26 +344,70 @@ function go(id){
     document.getElementById('sec-'+id).classList.add('on');
     document.querySelectorAll('.sb-n').forEach(n => n.classList.remove('on'));
     document.getElementById('nav-'+id).classList.add('on');
-    document.getElementById('page-title').innerText = document.getElementById('nav-'+id).innerText;
+    document.getElementById('page-title').innerText = document.getElementById('nav-'+id).querySelector('span').innerText;
+    if(id === 'crm') refreshCRM();
     updateDocs();
 }
 
 /**
- * DATABASE LOGIC
+ * CRM CORE
  */
+function refreshCRM() {
+    const body = document.getElementById('crm-body');
+    body.innerHTML = '';
+    
+    let pendingCount = 0;
+    let revenueTotal = 0;
+    let confirmedCount = 0;
+
+    trips.forEach(t => {
+        if(t.clStatus === 'Pending' || t.clStatus === 'Follow-up') pendingCount++;
+        if(t.clStatus === 'Confirmed') confirmedCount++;
+        
+        const rev = parseFloat(t.propBaseCost) || 0;
+        revenueTotal += rev;
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td><b>${t.clName}</b><br><small>${t.clMobile || 'No Contact'}</small></td>
+            <td>${t.clDest}</td>
+            <td>₹ ${rev.toLocaleString()}</td>
+            <td>${t.assignedEmp || 'Unassigned'}</td>
+            <td><span class="st-badge st-${(t.clStatus || 'Pending').toLowerCase()}">${t.clStatus}</span></td>
+            <td>
+                <button class="btn btn-o btn-sm" onclick="loadTrip('${t.id}')">Open</button>
+                <button class="btn btn-sm" style="background:#fee2e2; color:#b91c1c" onclick="deleteTrip('${t.id}')">✕</button>
+            </td>
+        `;
+        body.appendChild(row);
+    });
+
+    document.getElementById('stat-pending').innerText = pendingCount;
+    document.getElementById('stat-revenue').innerText = "₹ " + revenueTotal.toLocaleString();
+    document.getElementById('stat-leads').innerText = trips.length;
+    document.getElementById('stat-confirmed').innerText = confirmedCount;
+}
+
 function saveTrip() {
     const trip = {
-        id: currentTripId || 'trip_' + Date.now(),
-        updated: Date.now(),
+        id: currentTripId || 't_' + Date.now(),
+        lastUpdate: Date.now(),
         clName: document.getElementById('clName').value,
-        clPAN: document.getElementById('clPAN').value,
-        clPass: document.getElementById('clPass').value,
+        clMobile: document.getElementById('clMobile').value,
+        clEmail: document.getElementById('clEmail').value,
+        assignedEmp: document.getElementById('assignedEmp').value,
+        clStatus: document.getElementById('clStatus').value,
+        clRef: document.getElementById('clRef').value,
         clDest: document.getElementById('clDest').value,
         clDates: document.getElementById('clDates').value,
-        clRef: document.getElementById('clRef').value,
+        clPAN: document.getElementById('clPAN').value,
+        clPass: document.getElementById('clPass').value,
         agName: document.getElementById('agName').value,
-        agGST: document.getElementById('agGST').value,
         agContact: document.getElementById('agContact').value,
+        agGST: document.getElementById('agGST').value,
+        propSummary: document.getElementById('propSummary').value,
+        propBaseCost: document.getElementById('propBaseCost').value,
+        propTaxRate: document.getElementById('propTaxRate').value,
         vType: document.getElementById('vType').value,
         vProvider: document.getElementById('vProvider').value,
         vConf: document.getElementById('vConf').value,
@@ -366,42 +415,19 @@ function saveTrip() {
         pCost: document.getElementById('pCost').value,
         pGST: document.getElementById('pGST').value,
         pTCS: document.getElementById('pTCS').value,
-        // New Proposal Fields
-        propSummary: document.getElementById('propSummary').value,
-        propBaseCost: document.getElementById('propBaseCost').value,
-        propTaxRate: document.getElementById('propTaxRate').value,
         itinerary: getTableData()
     };
 
-    if(!trip.clName) { showToast("Passenger name required to save", true); return; }
+    if(!trip.clName) { showToast("Passenger Name Required", true); return; }
 
     const idx = trips.findIndex(t => t.id === trip.id);
     if(idx > -1) trips[idx] = trip;
     else trips.unshift(trip);
 
     currentTripId = trip.id;
-    localStorage.setItem('ts_trips', JSON.stringify(trips));
-    renderTripList();
-    showToast("Trip synced to database");
-}
-
-function renderTripList() {
-    const list = document.getElementById('savedTripsList');
-    if(trips.length === 0) {
-        list.innerHTML = `<div style="padding:20px; color:#888; font-size:0.85rem">No saved bookings yet.</div>`;
-        return;
-    }
-    list.innerHTML = trips.map(t => `
-        <div class="trip-item">
-            <div class="trip-info" onclick="loadTrip('${t.id}')">
-                <b>${t.clName}</b>
-                <span>${t.clDest} | Ref: ${t.clRef || 'N/A'}</span>
-            </div>
-            <div class="trip-actions">
-                <button class="btn btn-sm btn-no" onclick="deleteTrip('${t.id}')">✕</button>
-            </div>
-        </div>
-    `).join('');
+    localStorage.setItem('ts_pro_data', JSON.stringify(trips));
+    showToast("Database Updated & Synced");
+    refreshCRM();
 }
 
 function loadTrip(id) {
@@ -409,7 +435,7 @@ function loadTrip(id) {
     if(!t) return;
     currentTripId = t.id;
     
-    const fields = ['clName','clPAN','clPass','clDest','clDates','clRef','agName','agGST','agContact','vType','vProvider','vConf','vTime','pCost','pGST','pTCS','propSummary','propBaseCost','propTaxRate'];
+    const fields = ['clName','clMobile','clEmail','assignedEmp','clStatus','clRef','clDest','clDates','clPAN','clPass','agName','agContact','agGST','propSummary','propBaseCost','propTaxRate','vType','vProvider','vConf','vTime','pCost','pGST','pTCS'];
     fields.forEach(f => { if(document.getElementById(f)) document.getElementById(f).value = t[f] || ''; });
     
     const tbody = document.getElementById('body-iti');
@@ -417,39 +443,41 @@ function loadTrip(id) {
     (t.itinerary || []).forEach(day => addItiRow(day));
     
     updateDocs();
-    showToast("Trip Loaded");
+    go('setup');
+    showToast("Lead Loaded Successfully");
 }
 
 function deleteTrip(id) {
-    if(!confirm("Delete this booking permanently?")) return;
+    if(!confirm("Delete this entire lead history?")) return;
     trips = trips.filter(t => t.id !== id);
-    localStorage.setItem('ts_trips', JSON.stringify(trips));
+    localStorage.setItem('ts_pro_data', JSON.stringify(trips));
     if(currentTripId === id) resetForm();
-    renderTripList();
-    showToast("Booking deleted");
+    refreshCRM();
+    showToast("Lead Removed");
 }
 
 function resetForm() {
     currentTripId = null;
-    const fields = ['clName','clPAN','clPass','clDest','clDates','clRef','vProvider','vConf','vTime','pCost','propSummary','propBaseCost'];
-    fields.forEach(f => { document.getElementById(f).value = ''; });
+    const inputs = document.querySelectorAll('.fi input, .fi textarea');
+    inputs.forEach(i => i.value = '');
     document.getElementById('body-iti').innerHTML = '';
     addItiRow();
     updateDocs();
+    showToast("Form Reset");
 }
 
 /**
- * ENGINE
+ * ITINERARY ENGINE
  */
 function addItiRow(data = {day:'', city:'', detail:'', stay:''}){
     const tbody = document.getElementById('body-iti');
     const dayNum = tbody.rows.length + 1;
     const tr = document.createElement('tr');
     tr.innerHTML = `
-        <td style="width:80px"><input type="text" value="${data.day || 'Day '+dayNum}" oninput="updateDocs()"></td>
-        <td style="width:150px"><input type="text" value="${data.city || ''}" placeholder="City" oninput="updateDocs()"></td>
-        <td><textarea oninput="updateDocs()" placeholder="Activities...">${data.detail || ''}</textarea></td>
-        <td style="width:200px"><input type="text" value="${data.stay || ''}" placeholder="Hotel" oninput="updateDocs()"></td>
+        <td style="width:70px"><input type="text" value="${data.day || 'Day '+dayNum}" oninput="updateDocs()"></td>
+        <td style="width:140px"><input type="text" value="${data.city || ''}" placeholder="City" oninput="updateDocs()"></td>
+        <td><textarea oninput="updateDocs()" placeholder="Plan...">${data.detail || ''}</textarea></td>
+        <td style="width:180px"><input type="text" value="${data.stay || ''}" placeholder="Hotel" oninput="updateDocs()"></td>
         <td class="row-del" onclick="this.parentElement.remove(); updateDocs()">✕</td>
     `;
     tbody.appendChild(tr);
@@ -470,6 +498,9 @@ function getTableData(){
     return items;
 }
 
+/**
+ * DOC UPDATE LOGIC
+ */
 function updateDocs(){
     const iti = getTableData();
     const common = `
@@ -478,100 +509,110 @@ function updateDocs(){
             <div class="details">GSTIN: ${document.getElementById('agGST').value}<br>${document.getElementById('agContact').value}</div>
         </div>`;
 
-    // Proposal Costing Logic
+    // Proposal Calc
     const pBase = parseFloat(document.getElementById('propBaseCost').value) || 0;
     const pTaxR = parseFloat(document.getElementById('propTaxRate').value) || 0;
     const pTotalVal = pBase + (pBase * pTaxR / 100);
     document.getElementById('propTotal').value = "₹ " + pTotalVal.toLocaleString('en-IN');
 
-    // 1. PROPOSAL DOC
-    let propItiSummary = iti.map(i => `<li><b>${i.day}:</b> ${i.city}</li>`).join('');
+    // 1. Proposal Doc
     document.getElementById('doc-proposal').innerHTML = common + `
-        <h2>Travel Proposal</h2>
-        <div style="margin-bottom: 30px">
-            <p>Prepared for: <b>${document.getElementById('clName').value || 'Valued Guest'}</b></p>
-            <p>Destination: <b>${document.getElementById('clDest').value}</b></p>
-            <p>Proposed Dates: <b>${document.getElementById('clDates').value}</b></p>
-        </div>
-        <h3>Trip Highlights</h3>
-        <p style="white-space: pre-wrap; margin-bottom: 20px">${document.getElementById('propSummary').value || 'Proposal details will appear here...'}</p>
-        <h3>Route Outline</h3>
-        <ul style="margin-bottom: 30px">${propItiSummary || '<li>No days added yet</li>'}</ul>
-        <div style="background: #f8fafc; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0">
-            <h3 style="margin-top:0">Commercial Estimate</h3>
-            <div style="display:flex; justify-content:space-between; font-size: 1.1rem; margin-bottom: 5px">
-                <span>Proposed Package Value:</span>
-                <b>₹ ${pBase.toLocaleString('en-IN')}</b>
-            </div>
-            <div style="display:flex; justify-content:space-between; color: #64748b; font-size: 0.9rem">
-                <span>Estimated Taxes (GST/TCS):</span>
-                <span>Approx. ${pTaxR}%</span>
-            </div>
-            <hr style="margin: 15px 0; opacity: 0.1">
-            <div style="display:flex; justify-content:space-between; font-size: 1.4rem; color: var(--primary)">
-                <b>Grand Total Estimate:</b>
-                <b>₹ ${pTotalVal.toLocaleString('en-IN')}</b>
-            </div>
-            <p style="font-size: 0.7rem; color: #94a3b8; margin-top: 15px">* This is an initial estimate and subject to availability at the time of booking.</p>
+        <h2>Trip Proposal</h2>
+        <div style="margin-bottom:20px"><b>Prepared By:</b> ${document.getElementById('assignedEmp').value || 'TravelStream Pro'}</div>
+        <p>Guest: ${document.getElementById('clName').value}</p>
+        <p>Destination: ${document.getElementById('clDest').value}</p>
+        <hr style="margin:20px 0; opacity:0.1">
+        <h3>Highlights</h3>
+        <p style="white-space:pre-wrap">${document.getElementById('propSummary').value}</p>
+        <div style="background:#f1f5f9; padding:20px; border-radius:10px; margin-top:20px">
+            <div style="font-size:1.2rem; color:var(--primary)"><b>Commercial Estimate: ₹ ${pTotalVal.toLocaleString()}</b></div>
+            <small>Includes Estimated Taxes @ ${pTaxR}%</small>
         </div>
     `;
 
-    // 2. WELCOME DOC
+    // 2. Welcome Doc
     document.getElementById('doc-welcome').innerHTML = common + `
-        <h2>Welcome Letter</h2>
-        <p>Dear <b>${document.getElementById('clName').value || 'Guest'}</b>,</p>
-        <p>Confirming your travel to <b>${document.getElementById('clDest').value}</b> on <b>${document.getElementById('clDates').value}</b>.</p>
-        <h3>OVERVIEW</h3>
-        <ul><li>PAN: ${document.getElementById('clPAN').value}</li><li>REF: ${document.getElementById('clRef').value}</li></ul>
+        <h2>Welcome Document</h2>
+        <p>Dear <b>${document.getElementById('clName').value}</b>,</p>
+        <p>Congratulations on your upcoming journey to <b>${document.getElementById('clDest').value}</b>!</p>
+        <p>Reference: ${document.getElementById('clRef').value}</p>
     `;
 
-    // 3. ITINERARY DOC
-    let itiH = `<h2>Itinerary Plan</h2>`;
-    iti.forEach(i => {
-        itiH += `<div class="day-block"><b>${i.day} - ${i.city}</b><br>${i.detail}<br><small>Stay: ${i.stay}</small></div>`;
-    });
-    document.getElementById('doc-itinerary').innerHTML = common + itiH;
+    // 3. Itinerary Doc
+    let itHtml = `<h2>Detailed Itinerary</h2>`;
+    iti.forEach(i => itHtml += `<div class="day-block"><b>${i.day} - ${i.city}</b><br>${i.detail}<br><small>Stay: ${i.stay}</small></div>`);
+    document.getElementById('doc-itinerary').innerHTML = common + itHtml;
 
-    // 4. VOUCHER DOC
+    // 4. Voucher Doc
     document.getElementById('doc-voucher').innerHTML = common + `
-        <h2>${document.getElementById('vType').value}</h2>
-        <div style="background:var(--dark); color:#fff; padding:20px; border-radius:8px">
-            <div>Passenger: ${document.getElementById('clName').value}</div>
-            <div style="font-size:1.2rem; font-weight:700">Provider: ${document.getElementById('vProvider').value}</div>
+        <h2>${document.getElementById('vType').value} Voucher</h2>
+        <div style="background:var(--dark); color:#fff; padding:20px; border-radius:10px">
             <div>Ref: ${document.getElementById('vConf').value}</div>
+            <div style="font-size:1.3rem; margin:10px 0">${document.getElementById('vProvider').value}</div>
+            <div>Pax: ${document.getElementById('clName').value}</div>
         </div>
     `;
 
-    // 5. BILLING DOC
-    const cost = parseFloat(document.getElementById('pCost').value) || 0;
-    const gstPct = parseFloat(document.getElementById('pGST').value) || 0;
-    const tcsPct = parseFloat(document.getElementById('pTCS').value) || 0;
-    const gstVal = (cost * gstPct) / 100;
-    const tcsVal = ((cost + gstVal) * tcsPct) / 100;
-    const grandTotal = cost + gstVal + tcsVal;
-    document.getElementById('pTotal').value = "₹ " + grandTotal.toLocaleString('en-IN');
+    // 5. Billing Doc
+    const bc = parseFloat(document.getElementById('pCost').value) || 0;
+    const bg = parseFloat(document.getElementById('pGST').value) || 0;
+    const bt = parseFloat(document.getElementById('pTCS').value) || 0;
+    const bv = (bc * bg / 100);
+    const tv = ((bc + bv) * bt / 100);
+    const gt = bc + bv + tv;
+    document.getElementById('pTotal').value = "₹ " + gt.toLocaleString('en-IN');
     document.getElementById('doc-invoice').innerHTML = common + `
         <h2>Tax Invoice</h2>
-        <table>
-            <tr><td>Package Cost</td><td align="right">${cost.toLocaleString()}</td></tr>
-            <tr><td>GST @ ${gstPct}%</td><td align="right">${gstVal.toLocaleString()}</td></tr>
-            <tr><td>TCS @ ${tcsPct}%</td><td align="right">${tcsVal.toLocaleString()}</td></tr>
-            <tr style="background:#000; color:#fff"><td><b>TOTAL</b></td><td align="right"><b>₹ ${grandTotal.toLocaleString()}</b></td></tr>
+        <table style="margin-top:20px">
+            <tr><td>Package Amount</td><td align="right">₹ ${bc.toLocaleString()}</td></tr>
+            <tr><td>GST @ ${bg}%</td><td align="right">₹ ${bv.toLocaleString()}</td></tr>
+            <tr><td>TCS @ ${bt}%</td><td align="right">₹ ${tv.toLocaleString()}</td></tr>
+            <tr style="background:#000; color:#fff"><td><b>TOTAL</b></td><td align="right"><b>₹ ${gt.toLocaleString()}</b></td></tr>
         </table>
     `;
 }
 
-function showToast(m) {
-    const t = document.getElementById('toast');
-    t.innerText = m; t.style.display = 'block';
-    setTimeout(()=>t.style.display='none', 2500);
+/**
+ * DATA EXPORTS
+ */
+function exportMasterExcel() {
+    if(trips.length === 0) { showToast("No Data to Export", true); return; }
+    
+    // Prepare flattened data for CRM analysis
+    const masterData = trips.map((t, index) => ({
+        "Lead ID": t.id,
+        "Customer Name": t.clName,
+        "Mobile": t.clMobile,
+        "Email": t.clEmail,
+        "Destination": t.clDest,
+        "Dates": t.clDates,
+        "Assigned Employee": t.assignedEmp,
+        "Lead Status": t.clStatus,
+        "Proposal Amount (Base)": parseFloat(t.propBaseCost) || 0,
+        "Proposal Highlights": t.propSummary,
+        "Booking Ref": t.clRef,
+        "PAN": t.clPAN,
+        "Last Update": new Date(t.lastUpdate).toLocaleString()
+    }));
+
+    const ws = XLSX.utils.json_to_sheet(masterData);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "MasterLeadDatabase");
+    
+    // Auto-size columns
+    const wscols = [ {wch:20}, {wch:20}, {wch:15}, {wch:25}, {wch:20}, {wch:20}, {wch:20}, {wch:15}, {wch:20}, {wch:40}, {wch:15}, {wch:15}, {wch:25} ];
+    ws['!cols'] = wscols;
+
+    XLSX.writeFile(wb, "TravelStream_Master_CRM_Database.xlsx");
+    showToast("Master CRM Sheet Exported");
 }
 
 function exportExcel(){
-    const ws = XLSX.utils.json_to_sheet(getTableData());
+    const data = getTableData();
+    const ws = XLSX.utils.json_to_sheet(data);
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Trip");
-    XLSX.writeFile(wb, "Trip_Export.xlsx");
+    XLSX.utils.book_append_sheet(wb, ws, "TripData");
+    XLSX.writeFile(wb, `Trip_${document.getElementById('clName').value || 'Export'}.xlsx`);
 }
 
 function importExcel(input){
@@ -580,12 +621,19 @@ function importExcel(input){
         const wb = XLSX.read(new Uint8Array(e.target.result), {type:'array'});
         const data = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
         document.getElementById('body-iti').innerHTML = '';
-        data.forEach(r => addItiRow({day:r.day, city:r.city, detail:r.detail || r.Activity, stay:r.stay || r.Hotel}));
+        data.forEach(r => addItiRow({day:r.day, city:r.city, detail:r.detail || r.Activity || r.Plan, stay:r.stay || r.Hotel}));
     };
     reader.readAsArrayBuffer(input.files[0]);
 }
 
-document.addEventListener('DOMContentLoaded', () => { addItiRow(); go('setup'); });
+function showToast(m, warn=false) {
+    const t = document.getElementById('toast');
+    t.innerText = m; t.style.background = warn ? 'var(--no)' : 'var(--dark)';
+    t.style.display = 'block';
+    setTimeout(()=>t.style.display='none', 2500);
+}
+
+document.addEventListener('DOMContentLoaded', () => { addItiRow(); go('crm'); });
 </script>
 </body>
 </html>
